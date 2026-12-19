@@ -3,5 +3,6 @@
   "Sum": ["sum.py", "v1"],
   "Nmap": ["nmap.py", "1.0.0"],
   "Ironclad": ["ironclad.py", "1.0.0"],
-  "GPS": ["gps.py", "1.0.0"]
+  "GPS": ["gps.py", "1.0.0"],
+  "SSH": ["ssh.py", "alpha"]
 }
