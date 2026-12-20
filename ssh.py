@@ -24,5 +24,7 @@ while True:
         conn.send(response)
         conn.close()
     except:
+        print("Error")
         print(data)
+        print(type(data))
         conn.close()
