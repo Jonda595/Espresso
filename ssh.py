@@ -1,5 +1,7 @@
 import socket
 import network
+import io
+from contextlib import redirect_stdout
 
 wlan = network.WLAN(network.STA_IF)
 print(wlan.ifconfig()[0])
@@ -18,8 +20,13 @@ while True:
     
         data = conn.recv(1024)
         print("Received:", data)
-    
-        response = str(exec(data.decode()))
+        
+        output = io.StringIO()
+
+        with redirect_stdout(output):
+            exec(data.decode())
+        
+        response = output.getvalue()
 
         conn.send(response.encode())
         conn.close()
