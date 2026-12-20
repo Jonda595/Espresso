@@ -20,5 +20,5 @@ while True:
     
     response = exec(data)
 
-    conn.send(response.encode())
+    conn.send(response)
     conn.close()
