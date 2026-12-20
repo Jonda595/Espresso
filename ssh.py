@@ -1,7 +1,7 @@
 import socket
 import network
+import sys
 import io
-from contextlib import redirect_stdout
 
 wlan = network.WLAN(network.STA_IF)
 print(wlan.ifconfig()[0])
@@ -23,8 +23,12 @@ while True:
         
         output = io.StringIO()
 
-        with redirect_stdout(output):
-            exec(data.decode())
+        old_stdout = sys.stdout
+        sys.stdout = output
+        
+        exec(data.decode())
+        
+        sys.stdout = old_stdout
         
         response = output.getvalue()
 
