@@ -12,13 +12,17 @@ server.listen(5)
 print("Listening on port 8080")
 
 while True:
-    conn, addr = server.accept()
-    print("Client:", addr)
-
-    data = conn.recv(1024)
-    print("Received:", data)
+    try:
+        conn, addr = server.accept()
+        print("Client:", addr)
     
-    response = exec(data)
+        data = conn.recv(1024)
+        print("Received:", data)
+    
+        response = exec(data)
 
-    conn.send(response)
-    conn.close()
+        conn.send(response)
+        conn.close()
+    except:
+        print(data)
+        conn.close()
