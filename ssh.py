@@ -18,7 +18,7 @@ while True:
     data = conn.recv(1024)
     print("Received:", data)
     
-    response = exec(data.decode())
+    response = exec(data)
 
     conn.send(response.encode())
     conn.close()
