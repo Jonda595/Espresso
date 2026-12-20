@@ -21,10 +21,12 @@ while True:
     
         response = exec(data.decode())
 
-        conn.send(response)
+        conn.send(response.encode())
         conn.close()
     except:
         print("Error")
         print(data)
         print(type(data))
+        print(response)
+        print(type(response))
         conn.close()
